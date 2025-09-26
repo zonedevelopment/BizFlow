@@ -15,19 +15,12 @@ let app: FirebaseApp;
 let auth: Auth;
 let db: Firestore;
 
-// This check ensures that Firebase is only initialized on the client-side.
-if (typeof window !== 'undefined') {
-  if (!getApps().length) {
-    app = initializeApp(firebaseConfig);
-  } else {
-    app = getApp();
-  }
-  auth = getAuth(app);
-  db = getFirestore(app);
+if (!getApps().length) {
+  app = initializeApp(firebaseConfig);
+} else {
+  app = getApp();
 }
+auth = getAuth(app);
+db = getFirestore(app);
 
-// The 'export' statement is used to make 'app', 'auth', and 'db' available for import in other modules.
-// The '@ts-ignore' comment is used to suppress a TypeScript error that occurs because 'app', 'auth', and 'db' might not be initialized on the server-side,
-// which is expected behavior as Firebase client SDK is intended for client-side use.
-// @ts-ignore
 export { app, auth, db };
